@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# Model weights and large files
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+models/
+checkpoints/
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+*.jsonl
+
+# Outputs (keep structure but not large files)
+outputs/*/
+!outputs/.gitkeep
+
+# Cache
+.cache/
+__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

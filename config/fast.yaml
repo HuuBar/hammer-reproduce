@@ -1,0 +1,65 @@
+# HAMMER 复现配置 - 快速版
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  max_length: 1024
+  temperature: 0.7
+  top_p: 0.9
+
+# 训练配置
+training:
+  output_dir: "./outputs/hammer_3b_fast"
+  num_epochs: 3
+  batch_size: 4  # 批量处理多个问题
+  gradient_accumulation_steps: 1
+  learning_rate: 1e-6
+  warmup_steps: 100
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 500
+  max_new_tokens: 256  # 减小生成长度
+  
+  # LoRA 配置
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: ['q_proj', 'v_proj', 'k_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+  
+  # RL 配置
+  rl_algorithm: "grpo"
+  group_size: 4
+  clip_eps: 0.2
+  kl_coef: 0.01
+
+# HAMMER 配置
+hammer:
+  enabled: true
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  diversity_metric: "cosine"
+  path_algorithm: "greedy"
+  reorder_frequency: 100
+  curriculum_type: "diversity"
+  difficulty_estimator: "length"
+
+# 数据集配置
+data:
+  dataset_name: "gsm8k"
+  split: "train"
+  max_samples: 1000  # 先用 1000 个样本验证
+  template: "{question}\nPlease reason step by step and put your final answer in \\boxed{{}}."
+  answer_extractor: "boxed"
+
+# 评估配置
+evaluation:
+  eval_dataset: "gsm8k"
+  eval_split: "test"
+  eval_batch_size: 8
+  max_new_tokens: 256
+
+# 日志配置
+logging:
+  wandb_project: null
+  wandb_run_name: "hammer_3b_fast"
+  log_level: "INFO"

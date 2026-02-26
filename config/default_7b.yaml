@@ -1,0 +1,62 @@
+# HAMMER 复现 - 7B 模型配置
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"
+  max_length: 2048
+  temperature: 0.7
+  top_p: 0.9
+
+# 训练配置
+training:
+  output_dir: "./outputs/hammer_7b"
+  num_epochs: 3
+  batch_size: 2  # 7B 模型需要更小的 batch size
+  gradient_accumulation_steps: 8  # 增加梯度累积
+  learning_rate: 5e-7  # 稍微降低学习率
+  warmup_steps: 100
+  logging_steps: 10
+  eval_steps: 200  # 评估频率降低（更耗时）
+  save_steps: 1000
+  
+  # RL 配置
+  rl_algorithm: "grpo"
+  group_size: 8
+  clip_eps: 0.2
+  kl_coef: 0.01
+
+# HAMMER 配置
+hammer:
+  enabled: true
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  diversity_metric: "cosine"
+  
+  # 哈密顿路径配置
+  path_algorithm: "greedy"
+  reorder_frequency: 200  # 重排序频率降低
+  
+  # 课程学习配置
+  curriculum_type: "diversity"
+  difficulty_estimator: "length"
+
+# 数据集配置
+data:
+  dataset_name: "gsm8k"
+  split: "train"
+  max_samples: -1
+  
+  template: "{question}\nPlease reason step by step and put your final answer in \\boxed{}."
+  answer_extractor: "boxed"
+
+# 评估配置
+evaluation:
+  eval_dataset: "gsm8k"
+  eval_split: "test"
+  eval_batch_size: 4  # 评估 batch size 也减小
+  max_new_tokens: 512
+
+# 日志配置
+logging:
+  wandb_project: "hammer-reproduce"
+  wandb_run_name: "hammer_7b_gsm8k"
+  log_level: "INFO"

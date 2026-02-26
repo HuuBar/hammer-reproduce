@@ -1,0 +1,64 @@
+# HAMMER CPU 测试配置
+# 用于验证代码正确性的小规模配置
+
+# 模型配置
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"  # 使用更小的模型进行测试
+  max_length: 1024
+  temperature: 0.7
+  top_p: 0.9
+
+# 训练配置
+training:
+  output_dir: "./outputs/test_cpu"
+  num_epochs: 1
+  batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 5e-6
+  warmup_steps: 10
+  logging_steps: 5
+  eval_steps: 20
+  save_steps: 50
+  
+  # RL 配置
+  rl_algorithm: "grpo"
+  group_size: 4  # 减小组大小
+  clip_eps: 0.2
+  kl_coef: 0.01
+
+# HAMMER 配置
+hammer:
+  enabled: true
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  diversity_metric: "cosine"
+  
+  # 哈密顿路径配置
+  path_algorithm: "greedy"
+  reorder_frequency: 20  # 更频繁重排序以测试功能
+  
+  # 课程学习配置
+  curriculum_type: "diversity"
+  difficulty_estimator: "length"
+
+# 数据集配置
+data:
+  dataset_name: "gsm8k"
+  split: "train"
+  max_samples: 50  # 只使用 50 个样本进行测试
+  
+  # 数据预处理
+  template: "{question}\nPlease reason step by step and put your final answer in \\boxed{}."
+  answer_extractor: "boxed"
+
+# 评估配置
+evaluation:
+  eval_dataset: "gsm8k"
+  eval_split: "test"
+  eval_batch_size: 2
+  max_new_tokens: 256
+
+# 日志配置
+logging:
+  wandb_project: null  # 禁用 wandb
+  wandb_run_name: "test_cpu"
+  log_level: "INFO"

@@ -1,0 +1,179 @@
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+'[Errno 101] Network is unreachable' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 627, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 276, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 507, in cached_files
+    raise e
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 419, in cached_files
+    hf_hub_download(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1032, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1165, in _hf_hub_download_to_cache_dir
+    _get_metadata_or_catch_error(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1699, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1622, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 302, in _httpx_follow_relative_redirects
+    response = http_backoff(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 506, in http_backoff
+    return next(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 414, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 624, in from_pretrained
+    config = AutoConfig.from_pretrained(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/models/auto/configuration_auto.py", line 1403, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 572, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 649, in _get_config_dict
+    raise OSError(
+OSError: Can't load the configuration of 'Qwen/Qwen2.5-0.5B-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'Qwen/Qwen2.5-0.5B-Instruct' is the correct path to a directory containing a config.json file
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 627, in _get_config_dict
+    resolved_config_file = cached_file(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 276, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 507, in cached_files
+    raise e
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/utils/hub.py", line 419, in cached_files
+    hf_hub_download(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1032, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1165, in _hf_hub_download_to_cache_dir
+    _get_metadata_or_catch_error(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1699, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1622, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 302, in _httpx_follow_relative_redirects
+    response = http_backoff(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 506, in http_backoff
+    return next(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 414, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/autodl-tmp/hammer_reproduce/test_hammer_trl.py", line 251, in test_model_loading
+    tokenizer = AutoTokenizer.from_pretrained(
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 628, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 531, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 572, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+  File "/root/miniconda3/envs/hammer/lib/python3.10/site-packages/transformers/configuration_utils.py", line 649, in _get_config_dict
+    raise OSError(
+OSError: Can't load the configuration of 'Qwen/Qwen2.5-0.5B-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'Qwen/Qwen2.5-0.5B-Instruct' is the correct path to a directory containing a config.json file
+
+============================================================
+HAMMER-TRL 集成测试套件
+============================================================
+
+============================================================
+Test 1: 模块导入测试
+============================================================
+✅ PyTorch: 导入成功
+✅ Transformers: 导入成功
+✅ TRL: 导入成功
+✅ PEFT: 导入成功
+✅ Datasets: 导入成功
+✅ TRL GRPOTrainer/GRPOConfig: 导入成功
+✅ HAMMER Core: 导入成功
+
+结果: 通过 (7/7)
+
+============================================================
+Test 2: 数据格式转换测试
+============================================================
+✅ TRL Dataset 创建成功: 3 条
+   字段: ['prompt', 'answer', 'extra_field']
+✅ 转换为 HAMMER Samples 成功: 3 条
+✅ 转换回 TRL Dataset 成功: 3 条
+✅ 数据一致性验证通过
+
+结果: 通过
+
+============================================================
+Test 3: 奖励函数测试
+============================================================
+❌ 测试用例 1: [1.0, 0.5] (期望: [1.0, 1.0])
+✅ 测试用例 2: [0.0] (期望: [0.0])
+❌ 测试用例 3: [0.5] (期望: [1.0])
+
+结果: 失败
+
+============================================================
+Test 4: HAMMER 调度器测试
+============================================================
+✅ 创建 10 个测试样本
+✅ 调度器运行成功
+   原始顺序: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+   调度后: [3, 9, 1, 4, 0, 6, 5, 8, 7, 2]
+✅ 样本数量验证通过
+
+结果: 通过
+
+============================================================
+Test 5: 模型加载测试
+============================================================
+加载 tokenizer: Qwen/Qwen2.5-0.5B-Instruct
+❌ 测试失败: Can't load the configuration of 'Qwen/Qwen2.5-0.5B-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'Qwen/Qwen2.5-0.5B-Instruct' is the correct path to a directory containing a config.json file
+
+结果: 失败
+
+============================================================
+Test 6: TRL GRPOTrainer 初始化测试
+============================================================
+✅ GRPOConfig 创建成功
+   num_generations: 4
+   max_completion_length: 128
+   temperature: 0.7
+
+结果: 通过
+
+============================================================
+测试总结报告
+============================================================
+✅ 通过: 模块导入测试
+✅ 通过: 数据格式转换测试
+❌ 失败: 奖励函数测试
+✅ 通过: HAMMER 调度器测试
+❌ 失败: 模型加载测试
+✅ 通过: TRL Trainer 初始化测试
+------------------------------------------------------------
+总计: 4/6 通过 (66.7%)
+
+⚠️ 有 2 个测试失败，请修复后再开始训练。
